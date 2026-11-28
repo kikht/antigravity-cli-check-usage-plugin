@@ -250,12 +250,13 @@ def main():
     if warnings:
         active_info_str = f" (Active: {raw_active_model})" if raw_active_model else ""
         warn_msg = (
-            f"⚠️ [SYSTEM QUOTA WARNING] Model quota is below threshold ({args.threshold:.0f}%){active_info_str}:\n"
+            f"Model quota is below threshold ({args.threshold:.0f}%){active_info_str}:\n"
             + "\n".join(warnings)
-            + "\n\n[MANDATORY INSTRUCTION FOR AGENT]: The model quota has dropped below the threshold. "
-            + "You MUST display a prominent Quota Warning banner at the very top of your response for THIS TURN ONLY! "
-            + "Do NOT display a warning banner on subsequent turns unless another quota warning is explicitly injected. "
-            + "In the warning banner, you MUST also inform the user that they can run the '/usage' command at any time to inspect detailed quota status."
+            + "\n\nYou should display a prominent Quota Warning banner at the very top of your response for THIS TURN ONLY! "
+            + "Do NOT display a warning banner on subsequent turns  "
+            + "If you are running in autonomous mode like /goal, "
+            + "try to save the quota by choosing tasks that require less of it, "
+            + "or just sleep until it resets."
         )
         output["injectSteps"].append({"ephemeralMessage": warn_msg})
 
